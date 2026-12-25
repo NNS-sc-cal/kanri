@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1600"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>主管用管理ツール</title>
-<!-- KANRI_VERSION='261225.1622' --><script src="config.js"></script>
+<!-- KANRI_VERSION='261226.0247' --><script src="config.js"></script>
 <style>
 
 :root{--brand:#1E4F8F;--bg:#F5F6F8;--panel:#fff;--line:#DFE3E8;--line2:#DFE3E8;--tx:#1F2937;--sub:#6B7280;--to:#1E4F8F;--cc:#1E4F8F;--ok:#2E7D32;--ng:#C62828;--sh:0 1px 2px #1c2d4a14;--sh2:0 4px 16px #1c2d4a33;
@@ -80,7 +80,7 @@ table.mc{border-collapse:separate;border-spacing:2px;background:none;table-layou
 .mc .bd td{background:none!important;text-align:left;border-radius:0;padding:4px 4px 0;height:24px;border-bottom:2px solid var(--gd)!important;cursor:pointer}.mc .bd b{font-size:16px;color:var(--ti);letter-spacing:.04em}.mc .bd span{color:var(--s);font-size:11.5px;margin-left:12px}.mc .bd:hover b{text-decoration:underline}
 .mc .hd{background:var(--hd);color:var(--hdt)}.mc .hs{background:var(--hs);color:var(--hdt)}.mc .hs0{background:var(--gl)}.mc .mg{background:var(--mg);color:var(--mgt)}.mc .ac{background:var(--ac)}.mc .dp{background:var(--dp)}.mc .sp{background:var(--sp)}.mc .gl{background:var(--gl)}
 .mc td.hd,.mc td.hs{writing-mode:vertical-rl;text-orientation:upright;font-size:14px;font-weight:700;padding:0}.mc td.hd small,.mc td.hs small{font-size:11.5px;font-weight:400;letter-spacing:1px;margin-bottom:8px;opacity:.85}.mc td.hd .p,.mc td.hs .p{letter-spacing:3px}.mc td.mg{font-weight:700;font-size:14px}
-.mc .p{color:inherit;padding:0;display:block;border-radius:0;font-size:inherit;line-height:17px;background:none!important;border:0!important;font-weight:inherit;opacity:1!important}.mc td.hd .p,.mc td.hs .p{display:inline-block;padding:4px 0;line-height:24px}.mc .p:hover{outline:0;text-decoration:underline}
+.mc .p{color:inherit;padding:0;display:block;border-radius:0;font-size:inherit;line-height:17px;background:none!important;border:0!important;font-weight:inherit;opacity:1!important}.mc td.hd .p,.mc td.hs .p{display:inline-block;padding:4px 0;line-height:24px}.mc .p:hover{outline:0}.mc td:has(.p){cursor:pointer}.mc td:has(.p):hover{outline:2px solid var(--gd);outline-offset:-2px}
 .mc td:has(.p.to),.mc td:has(.p.cc){background:var(--sel)!important;color:var(--selt);font-weight:700;box-shadow:inset 4px 0 0 var(--selb)}.mc td:has(.p.cc){background:var(--pn)!important;color:var(--t);box-shadow:inset 0 0 0 2px var(--sel)}.mc .p.cc::before{content:"CC";font-size:11.5px;letter-spacing:0;color:var(--t)}
 .mc .om,.mc .os,.mc .ob{text-align:left;padding-left:8px;cursor:pointer;font-size:13px}.mc .om{background:var(--o1);font-weight:700}.mc .os{background:var(--o2)}.mc .ob{background:var(--o3);box-shadow:inset 0 0 0 1px var(--o1)}.mc td.xb{background:none;position:relative}.mc td.xb::after{content:"";position:absolute;right:2px;top:0;width:7px;height:9px;border-left:1.5px solid var(--gd);border-bottom:1.5px solid var(--gd);border-radius:0 0 0 3px}
 .mc .om:hover,.mc .os:hover,.mc .ob:hover{text-decoration:underline}.mc td.sl{box-shadow:inset 5px 0 0 var(--sel);padding-left:12px;font-weight:700}.mc td.lg{font-size:11.5px;letter-spacing:-.4px;padding-left:4px}.mc td.lg.sl{padding-left:8px}
@@ -122,7 +122,7 @@ dialog .dh{position:sticky;top:0;background:var(--panel);display:flex;align-item
 .fg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 12px;align-items:center}.fg>label{font-weight:700}.fg .in{padding:6px 8px}
 .er{color:var(--ng);font-weight:700;min-height:18px;margin:8px 0 0;white-space:pre-line}.okc{color:var(--ok);font-weight:700}
 .pick{position:sticky;top:calc(100px/var(--z,1));z-index:7;background:var(--gd);color:#1F2937;font-weight:700;padding:8px 12px;border-radius:8px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
-body.rp .mc .p,body.rp .mc [data-o]{cursor:help}body.rp .mc .p:hover,body.rp .mc [data-o]:hover{outline:2px solid var(--gd);text-decoration:none}
+body.rp .mc td:has(.p),body.rp .mc .p,body.rp .mc [data-o]{cursor:help}body.rp .mc td:has(.p):hover,body.rp .mc [data-o]:hover{outline:2px solid var(--gd);outline-offset:-2px;text-decoration:none}
 .busy{position:fixed;inset:0;display:none;place-items:center;background:#0b142066;z-index:60;color:#fff;font-weight:700;font-size:16px}.busy.on{display:grid}.busy div{background:var(--nv);padding:16px 24px;border-radius:8px}
 .hq{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;align-items:start}.hq .card{padding:8px 12px}.hq h3{margin:0 0 4px;font-size:13px;color:var(--ti)}.hq .p{display:flex;justify-content:space-between;color:var(--tx);padding:2px 4px;font-size:13px}.hq .p small{color:var(--sub);margin:0}.hq .p.to small,.hq .p.cc small{color:inherit}
 .warn{border:1px solid #E0A100;background:color-mix(in srgb,#E0A100 12%,var(--panel));border-radius:8px;padding:8px 12px;font-size:11.5px;margin:8px 0}.warn b{color:color-mix(in srgb,#8A6100 60%,var(--tx))}
@@ -135,8 +135,8 @@ button:disabled{opacity:.5;cursor:default}.danger{color:var(--ng)}.step2{display
 
 .ver{font-size:11.5px;color:var(--t2,#6B7280);white-space:nowrap}header .ver{color:#ffffffb3}
 </style></head>
-<body><div class="login" id="lg"><div class="card"><div style="display:flex;gap:8px;align-items:center"><span class="logo" style="color:#fff">NNS</span><b style="font-size:16px">主管用管理ツール</b><span class="ver" style="margin-left:auto">Ver261225.16:22</span></div><div id="lb"><p class="hint">読み込んでいます…</p></div></div></div>
-<header><span class="logo">NNS</span><h1>主管用管理ツール</h1><span class="ver" title="この画面の版（作った日と時刻）">Ver261225.16:22</span><div class="srch"><input id="q" placeholder="なんでも検索：氏名・営業所・郵便番号・住所" autocomplete="off"><div class="sug" id="sug" hidden></div></div><div class="hdr2" id="hr"></div></header>
+<body><div class="login" id="lg"><div class="card"><div style="display:flex;gap:8px;align-items:center"><span class="logo" style="color:#fff">NNS</span><b style="font-size:16px">主管用管理ツール</b><span class="ver" style="margin-left:auto">Ver261226.02:47</span></div><div id="lb"><p class="hint">読み込んでいます…</p></div></div></div>
+<header><span class="logo">NNS</span><h1>主管用管理ツール</h1><span class="ver" title="この画面の版（作った日と時刻）">Ver261226.02:47</span><div class="srch"><input id="q" placeholder="なんでも検索：氏名・営業所・郵便番号・住所" autocomplete="off"><div class="sug" id="sug" hidden></div></div><div class="hdr2" id="hr"></div></header>
 <div class="shell"><nav id="nav"></nav><main>
 <section id="mail"><div class="card bar"><div class="chips"><b>だれに</b><div class="seg" id="lv"></div></div><div class="chips"><b>部長は</b><div class="seg cc" id="hd"></div></div><div class="chips" style="margin-left:auto"><button id="rpb" title="まちがっている人や営業所を、管理者に知らせます">📝 間違いを報告</button><span style="position:relative"><button id="cb"></button> <button id="sn2" title="点滅と印を消します（自分の画面だけ）。次に変更があると、また出ます">✓ 確認した（印を消す）</button><span id="cp"></span></span></div><div class="chips"><div class="seg" id="vw"></div></div></div>
  <div class="pick" id="pick" hidden>まちがっている人か営業所を押してください。<button id="pkx">載っていない人・そのほか</button><span style="flex:1"></span><button id="pke">やめる</button></div>
@@ -173,7 +173,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 <script>
 'use strict';
-const VERSION='Ver261225.16:22',GSVER='Ver261225.16:17',LS='nnskanri_',API=String(window.KANRI_API||'').trim();
+const VERSION='Ver261226.02:47',GSVER='Ver261225.16:17',LS='nnskanri_',API=String(window.KANRI_API||'').trim();
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(LS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(LS+k):localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
 const clone=o=>JSON.parse(JSON.stringify(o)),ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,sl=s=>String(s||'').replace(/-/g,'/'),when=s=>s?sl(String(s).slice(0,10))+' '+String(s).slice(11,16):'';
@@ -286,7 +286,7 @@ function hqv(){const g=new Map(),put=(u,x)=>g.set(u,(g.get(u)||[]).concat([x]));
 const sepT=()=>U.sep==='nl'?'\n':U.sep,mails=w=>[...RCV.values()].filter(x=>x.w===w).map(x=>D.ppl[x.k].m).filter(Boolean);
 async function copyTo(w,quiet){const l=mails(w),n=[...RCV.values()].filter(x=>x.w===w).length;if(!l.length){if(!quiet)toast('コピーできるメールアドレスがありません',true);return}const ok=await copyText(l.join(sepT()));if(!ok)return toast('コピーできませんでした',true);if(!quiet)toast(`${w==='to'?'To':'CC'} ${l.length}名分をコピーしました${n>l.length?`（メール未登録 ${n-l.length}名は入っていません）`:''}`)}
 function side(){const l=[...RCV.values()],to=l.filter(x=>x.w==='to'),cc=l.filter(x=>x.w==='cc'),no=l.filter(x=>!D.ppl[x.k].m).length;return `<h3>現在の宛先リスト</h3><div>宛先数：<b class="big">${l.length}</b> 名<span class="hint">　To ${to.length}・CC ${cc.length}</span></div>${no?`<div class="hint" style="color:var(--ng)">⚠ メール未登録 ${no}名（コピーに入りません）</div>`:''}
- <div class="list pl" style="max-height:430px">${l.length?to.concat(cc).map((x,n)=>`<div class="li"><span>${String(n+1).padStart(3,'0')}</span><div>${esc(nm(D.ppl[x.k].n))}${x.w==='cc'?' <b style="color:var(--lk)">CC</b>':''}${D.ppl[x.k].m?'':' <b class="ms">メール未登録</b>'}<span>${esc(x.t)}</span></div><button data-ex="${x.k}" title="この人だけ外す">×</button></div>`).join(''):'<div class="hint" style="padding:16px 8px;text-align:center">名前を押すと1人ずつ、<br>営業所を押すとその営業所、<br>部の名前を押すと部全体、<br>「課長」などの見出しを押すと<br>全国のその役職が入ります</div>'}</div>
+ <div class="list pl" style="max-height:430px">${l.length?to.concat(cc).map((x,n)=>`<div class="li"><span>${String(n+1).padStart(3,'0')}</span><div>${esc(nm(D.ppl[x.k].n))}${x.w==='cc'?' <b style="color:var(--lk)">CC</b>':''}${D.ppl[x.k].m?'':' <b class="ms">メール未登録</b>'}<span>${esc(x.t)}</span></div><button data-ex="${x.k}" title="この人だけ外す">×</button></div>`).join(''):'<div class="hint" style="padding:16px 8px;text-align:center">名前のセルを押すと1人ずつ、<br>営業所を押すとその営業所、<br>部の名前を押すと部全体、<br>「課長」などの見出しを押すと<br>全国のその役職が入ります</div>'}</div>
  <div style="display:grid;gap:4px"><button class="pri" data-cpy="to" ${to.length?'':'disabled'}>To をコピー（${to.length}名）</button>${cc.length?`<button data-cpy="cc">CC をコピー（${cc.length}名）</button>`:''}<button data-qk="no">リセット</button></div><div class="hint" style="margin-top:4px">${U.auto?`選ぶたびに To を自動でコピーします${cc.length?'（CC はボタンで）':''}`:''}</div>
  <h3 style="margin-top:12px">よく使う宛先</h3><div class="saved"><button data-sv="all">全国の${esc(RN.mg)}</button>${MY.sv.map((s,i)=>`<div style="display:flex;gap:4px"><button data-sv="${i}" style="flex:1">${esc(s.n)}</button><button class="mini" data-svx="${i}" title="消す">×</button></div>`).join('')}<button data-svn="1" ${l.length?'':'disabled'}>＋ 今の宛先を保存</button></div>`}
 const fits=()=>(innerWidth-84)/+U.z>=1800,chL=()=>D.ppl.flatMap((p,k)=>p.posts.filter(x=>x[3]&&!x[2]).map(x=>[p,x,k]));
@@ -828,7 +828,10 @@ async function poll(){if(!TOK||!DOC||document.hidden)return;try{const j=await ap
 const keepSel=()=>({off:[...S.off].map(i=>D.off[i].id),add:[...S.add].map(([k,t])=>[D.ppl[k].id,t]),ex:[...S.ex].map(k=>D.ppl[k].id),roles:[...S.roles],hd:S.hd}),putSel=s=>{const o=id=>D.off.findIndex(x=>x.id===id);S.off=new Set(s.off.map(o).filter(i=>i>=0));S.add=new Map(s.add.map(([i,t])=>[pBy(i),t]).filter(x=>x[0]>=0));S.ex=new Set(s.ex.map(pBy).filter(i=>i>=0));S.roles=new Set(s.roles.filter(r=>RN[r]));S.hd=s.hd};
 const tog=l=>{const all=l.length&&l.every(i=>S.off.has(i));l.forEach(i=>all?S.off.delete(i):S.off.add(i))},ids=f=>D.off.map((o,i)=>i).filter(i=>f(D.off[i],i)),sel=()=>{S.dirty=1;mail()},rstS=()=>{S.off.clear();S.add.clear();S.ex.clear();S.hd='no'};
 document.addEventListener('submit',e=>{if(e.target.id==='lf0'){e.preventDefault();loginGo()}});
-document.addEventListener('contextmenu',e=>{const b=e.target.closest('[data-pp]');if(b&&DOC){e.preventDefault();card(+b.dataset.pp)}});
+/* 組織図は、名前の文字ではなくセルのどこを押してもよい。1つのセルに何人かいるときは、押した所にいちばん近い人 */
+const ppAt=e=>{const t=e.target,p=t.closest('[data-pp]');if(p)return p;const d=t.closest('.mc td');if(!d)return null;let b=null,m=1e9;d.querySelectorAll('[data-pp]').forEach(x=>{const r=x.getBoundingClientRect(),dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),q=dx*dx+dy*dy;if(q<m){m=q;b=x}});return b};
+document.addEventListener('mouseover',e=>{const d=e.target.closest&&e.target.closest('.mc td');if(d&&!d.title){const l=d.querySelectorAll('[data-pp]');if(l.length===1)d.title=l[0].title}});
+document.addEventListener('contextmenu',e=>{const b=ppAt(e);if(b&&DOC){e.preventDefault();card(+b.dataset.pp)}});
 document.addEventListener('click',e=>{admLast=Date.now();const c=q=>e.target.closest(q);let b;
  if(b=c('[data-lw]')){L.w=+b.dataset.lw;return loginUI()}if(b=c('[data-lv2]')){L={v:b.dataset.lv2,w:L.w,id:(($('#li')||{}).value||'').trim()};return loginUI()}
  if(c('[data-dx]'))return dlgX();if(b=c('[data-db]'))return dlgBtn(+b.dataset.db,b);if(!ME||!DOC)return;
@@ -836,7 +839,7 @@ document.addEventListener('click',e=>{admLast=Date.now();const c=q=>e.target.clo
  if(b=c('[data-p]'))return go(b.dataset.p);
  /* 組織図と宛先 */
  if(c('#rpb')){S.rp=!S.rp;return mail()}if(c('#pke')){S.rp=0;return mail()}if(c('#pkx'))return repNew('x');if(b=c('[data-rn]')){const[k,i]=b.dataset.rn.split('|');return k?repNew(k,i):repNew('x')}
- if(b=c('[data-pp]')){const k=+b.dataset.pp;if(S.rp)return repNew('p',D.ppl[k].id);if(RCV.has(k)){S.add.delete(k);if(rec().has(k))S.ex.add(k)}else{S.ex.delete(k);if(!rec().has(k))S.add.set(k,b.dataset.tt)}return sel()}
+ if(b=ppAt(e)){const k=+b.dataset.pp;if(S.rp)return repNew('p',D.ppl[k].id);if(RCV.has(k)){S.add.delete(k);if(rec().has(k))S.ex.add(k)}else{S.ex.delete(k);if(!rec().has(k))S.add.set(k,b.dataset.tt)}return sel()}
  if(S.rp&&(b=c('[data-o]')))return repNew('o',D.off[+b.dataset.o].id);
  if(b=c('[data-od]')){S.cur=+b.dataset.od;return go('off')}if(b=c('[data-lv]')){S.roles=new Set(LV()[b.dataset.lv][1]);return sel()}if(b=c('[data-hd]')){S.hd=b.dataset.hd;return sel()}
  if(c('#sn')||c('#sn2')){MY.seen=DOC.rev;saveMe();S.cp=0;toD();mail();return toast('印を消しました。次に変更があると、また出ます')}if(c('#cb')){S.cp=!S.cp;return mail()}if(S.cp&&!c('.pop')){S.cp=0;return mail()}
