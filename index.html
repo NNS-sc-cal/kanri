@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1600"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>主管用管理ツール</title>
-<!-- KANRI_VERSION='1.1.1' --><script src="config.js"></script>
+<!-- KANRI_VERSION='261225.1622' --><script src="config.js"></script>
 <style>
 
 :root{--brand:#1E4F8F;--bg:#F5F6F8;--panel:#fff;--line:#DFE3E8;--line2:#DFE3E8;--tx:#1F2937;--sub:#6B7280;--to:#1E4F8F;--cc:#1E4F8F;--ok:#2E7D32;--ng:#C62828;--sh:0 1px 2px #1c2d4a14;--sh2:0 4px 16px #1c2d4a33;
@@ -92,7 +92,7 @@ main{zoom:var(--z,1)}
 .mc thead th{top:calc(54px/var(--z,1) + 46px)!important;box-shadow:0 0 0 2px var(--pn),0 -8px 0 2px var(--pn)}.mc thead th.act{box-shadow:0 0 0 2px var(--pn),0 -8px 0 2px var(--pn),inset 0 -3px 0 var(--sel)}
 .side{top:calc(54px/var(--z,1) + 46px)!important}main table:not(.mc) thead th{top:calc(52px/var(--z,1))}.det{top:calc(64px/var(--z,1))!important}
 .mc td.chg{position:relative}body:not([data-bl=none]) .mc td.chg::before{content:"";position:absolute;right:0;top:0;border:4px solid;border-color:var(--gd) var(--gd) transparent transparent}
-@keyframes bl{0%,100%{box-shadow:0 0 0 2px transparent}50%{box-shadow:0 0 0 2px var(--sel),0 0 7px 2px var(--sel)}}body[data-bl=blink] .mc td.chg:not(:has(.p.to)):not(:has(.p.cc)){animation:bl 2s ease-in-out infinite}
+@keyframes bl{0%,100%{box-shadow:0 0 0 2px transparent}50%{box-shadow:0 0 0 2px var(--sel),0 0 7px 2px var(--sel)}}body[data-bl=blink] .mc td.chg:not(:has(.p.to)):not(:has(.p.cc)){box-shadow:0 0 0 2px var(--sel)}body[data-bl=blink][data-bk] .mc td.chg:not(:has(.p.to)):not(:has(.p.cc)){animation:bl 2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.mc td.chg{animation:none!important}}
 nav .adm{border-top:1px solid #ffffff33;color:#ffffff99;font-size:11.5px;text-align:center;padding-top:8px;margin-top:4px}
 .pg2{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:start}.pg2:last-child{border:0}.pg2>b{font-size:13px}.pg2>b span{display:block;font-weight:400;font-size:11.5px;color:var(--sub)}
@@ -132,11 +132,13 @@ button:disabled{opacity:.5;cursor:default}.danger{color:var(--ng)}.step2{display
 [hidden]{display:none!important}
 .mc thead th{top:calc(54px/var(--z,1) + var(--bh,46px))!important}.side{top:calc(54px/var(--z,1) + var(--bh,46px))!important}#upd .side,#off .det{top:calc(64px/var(--z,1))!important}
 #mail .bar{margin-bottom:8px}#tr td:last-child{white-space:normal;line-height:1.35}.er.inf{color:var(--sub);font-weight:400}
+
+.ver{font-size:11.5px;color:var(--t2,#6B7280);white-space:nowrap}header .ver{color:#ffffffb3}
 </style></head>
-<body><div class="login" id="lg"><div class="card"><div style="display:flex;gap:8px;align-items:center"><span class="logo" style="color:#fff">NNS</span><b style="font-size:16px">主管用管理ツール</b></div><div id="lb"><p class="hint">読み込んでいます…</p></div></div></div>
-<header><span class="logo">NNS</span><h1>主管用管理ツール</h1><div class="srch"><input id="q" placeholder="なんでも検索：氏名・営業所・郵便番号・住所" autocomplete="off"><div class="sug" id="sug" hidden></div></div><div class="hdr2" id="hr"></div></header>
+<body><div class="login" id="lg"><div class="card"><div style="display:flex;gap:8px;align-items:center"><span class="logo" style="color:#fff">NNS</span><b style="font-size:16px">主管用管理ツール</b><span class="ver" style="margin-left:auto">Ver261225.16:22</span></div><div id="lb"><p class="hint">読み込んでいます…</p></div></div></div>
+<header><span class="logo">NNS</span><h1>主管用管理ツール</h1><span class="ver" title="この画面の版（作った日と時刻）">Ver261225.16:22</span><div class="srch"><input id="q" placeholder="なんでも検索：氏名・営業所・郵便番号・住所" autocomplete="off"><div class="sug" id="sug" hidden></div></div><div class="hdr2" id="hr"></div></header>
 <div class="shell"><nav id="nav"></nav><main>
-<section id="mail"><div class="card bar"><div class="chips"><b>だれに</b><div class="seg" id="lv"></div></div><div class="chips"><b>部長は</b><div class="seg cc" id="hd"></div></div><div class="chips" style="margin-left:auto"><button id="rpb" title="まちがっている人や営業所を、管理者に知らせます">📝 間違いを報告</button><span style="position:relative"><button id="cb"></button><span id="cp"></span></span></div><div class="chips"><div class="seg" id="vw"></div></div></div>
+<section id="mail"><div class="card bar"><div class="chips"><b>だれに</b><div class="seg" id="lv"></div></div><div class="chips"><b>部長は</b><div class="seg cc" id="hd"></div></div><div class="chips" style="margin-left:auto"><button id="rpb" title="まちがっている人や営業所を、管理者に知らせます">📝 間違いを報告</button><span style="position:relative"><button id="cb"></button> <button id="sn2" title="点滅と印を消します（自分の画面だけ）。次に変更があると、また出ます">✓ 確認した（印を消す）</button><span id="cp"></span></span></div><div class="chips"><div class="seg" id="vw"></div></div></div>
  <div class="pick" id="pick" hidden>まちがっている人か営業所を押してください。<button id="pkx">載っていない人・そのほか</button><span style="flex:1"></span><button id="pke">やめる</button></div>
  <div class="two"><div id="view"></div><aside class="card side" id="side"></aside></div></section>
 <section id="ter"><div class="ter"><div class="card" style="padding:12px"><h2 class="pg">郵便番号・住所・店舗リストを貼り付け</h2><div class="hint" style="margin-bottom:8px">1件でも、Excelからの何百行でも同じ欄に貼るだけ。どの列が住所かは自動で見分けます。</div><textarea id="ta" placeholder="例：220-0004&#10;例：神奈川県横浜市西区北幸1-1&#10;例：店舗名（タブ）郵便番号（タブ）住所"></textarea><div class="chips" style="margin-top:8px"><button class="pri" id="go">振り分ける</button><button id="clr">空にする</button><button id="tfb">ファイルから</button><input type="file" id="tf" accept=".xlsx,.xls,.xlsm,.csv,.txt" hidden></div><div class="hint" id="tm" style="margin-top:8px"></div></div><div id="tr"></div></div></section>
@@ -171,7 +173,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 <script>
 'use strict';
-const VERSION='1.1.1',LS='nnskanri_',API=String(window.KANRI_API||'').trim();
+const VERSION='Ver261225.16:22',GSVER='Ver261225.16:17',LS='nnskanri_',API=String(window.KANRI_API||'').trim();
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(LS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(LS+k):localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
 const clone=o=>JSON.parse(JSON.stringify(o)),ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,sl=s=>String(s||'').replace(/-/g,'/'),when=s=>s?sl(String(s).slice(0,10))+' '+String(s).slice(11,16):'';
@@ -179,14 +181,16 @@ let tt;const toast=(t,ng)=>{const e=$('#toast');e.textContent=t;e.style.backgrou
 const busy=t=>{$('#busy div').textContent=t||'';$('#busy').classList.toggle('on',!!t)},tick=()=>new Promise(r=>setTimeout(r,20));
 const nm=n=>String(n||'').replace(/[\s　]+/g,'');   /* 表示用：名字と名前の間を詰める */
 /* ---------- 通信 ---------- */
-let TOK=null,ADM='',ADM_AT=0;
+let TOK=null,ADM='',ADM_AT=0,SVER='';
 class ApiErr extends Error{}
 async function api(name,body={},opt={}){
  if(!/^https?:/.test(API))throw new ApiErr('config.js に、GAS のウェブアプリのURLを入れてください');
  const adm=opt.adm||false,p=JSON.stringify({api:name,auth:TOK&&TOK.token,...(adm?{adm:ADM}:{}),...body});let j;
- for(let n=0;;n++){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),opt.ms||90000);
+ for(let q=0;;q++){for(let n=0;;n++){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),opt.ms||90000);
   try{const r=await fetch(API,{method:'POST',body:p,signal:ac.signal});j=JSON.parse(await r.text());break}
   catch(e){if(n<(opt.once?0:1)){await new Promise(r=>setTimeout(r,1200));continue}const x=new ApiErr(e.name==='AbortError'?'サーバーの返事が来ませんでした（時間切れ）':e instanceof SyntaxError?'サーバーから正しい返事が来ませんでした':'つながりませんでした。回線を確かめてください');x.net=true;throw x}finally{clearTimeout(t)}}
+  /* 順番待ちで断られたとき（まだ何も書かれていない）：少し間をおいて自動でやり直す */
+  if(j.error&&(j.busy||/保存が続いています/.test(j.error))&&q<(opt.wait==null?2:opt.wait)){await new Promise(r=>setTimeout(r,1500+Math.random()*2500));continue}break}
  if(j.adm){ADM=j.adm}
  if(j.error){const x=new ApiErr(j.error);Object.assign(x,j);if(j.login){logout(j.error)}if(j.admout||j.noadmin)admEnd(j.error);throw x}
  return j}
@@ -207,7 +211,7 @@ function loginUI(msg){const K=known();if(L.v==='pw'&&!K.length)L.v='id';const re
   r1:()=>`<p class="hint" style="margin:12px 0 0">会社メールに確認コードを送ります。届いたコードを入れて、自分でパスワードを決めます。</p>${F.fld('li','社員番号 または 会社メール','text',L.id||(K[L.w||0]||{}).no||'')}${F.btn('確認コードを送る')}${F.ln(K.length?'pw':'id','もどる')}`,
   r2:()=>`<p class="hint" style="margin:12px 0 0">登録がある場合だけ、会社メールに確認コードが届きます。届かないときは管理者に連絡してください。</p><label>確認コード（6けた）</label><input class="in code" id="lc" inputmode="numeric" autocomplete="one-time-code" maxlength="6">${F.fld('l1','新しいパスワード（英字と数字で8文字以上）','password','','autocomplete="new-password"')}${F.fld('l2','もう一度','password','','autocomplete="new-password"')}${reg}${F.btn('パスワードを決めてログイン')}${F.ln('r1','送り直す')}`,
   first:()=>`<p class="hint" style="margin:12px 0 0"><b>はじめての設定</b>　最初の管理者を登録します。合言葉は、GAS で関数 setup を実行したときの記録に出ています。</p>${F.fld('lk','最初の合言葉（8けた）')}${F.fld('ln','社員番号')}${F.fld('lnm','氏名')}${F.fld('lm','会社メール','email')}${F.fld('l1','パスワード（英字と数字で8文字以上）','password')}${F.fld('l2','もう一度','password')}${F.btn('登録してはじめる')}`};
- $('#lb').innerHTML=`<form id="lf0">${H[L.v]()}</form>`;if(msg){$('#ler').textContent=msg;$('#ler').classList.toggle('inf',msg==='ログアウトしました')}const f=$('#lb input:not([type=checkbox])');if(f)setTimeout(()=>f.focus(),30)}
+ $('#lb').innerHTML=`<form id="lf0">${H[L.v]()}</form>`;if(msg){$('#ler').textContent=msg;$('#ler').classList.toggle('inf',msg==='ログアウトしました')}const f=$('#lb input:not([type=checkbox])');if(f)f.focus()}
 async function loginGo(){const er=$('#ler');er.classList.remove('inf');const v=q=>($(q)||{}).value||'';er.textContent='';const b=$('#lgo');b.disabled=true;
  try{let j;const ua=uaName();
   if(L.v==='pw'||L.v==='id'){const k=L.v==='pw'?known()[L.w||0]:null,id=k?k.no:v('#li').trim(),pw=v('#lp');if(!id||!pw)throw new Error('入れてください');L.id=id;const dv=(known().find(p=>p.no===id||p.mail===id)||{}).dev;const s=await api('salt',{id});j=await api('login',{id,hash:await pwHash(pw,s.salt),dev:dv,ua,remember:true});if(j.code){L={v:'code',id,nonce:j.nonce,to:j.to};return loginUI()}}
@@ -219,7 +223,7 @@ async function loginGo(){const er=$('#ler');er.classList.remove('inf');const v=q
 async function loginDone(j){TOK={token:j.token,exp:j.exp,id:j.me.id};try{sessionStorage.setItem(LS+'tok',JSON.stringify(TOK))}catch(e){}
  if(j.dev){lsSet('tok',TOK);lsSet('ppl',[{id:j.me.id,no:j.me.no,name:j.me.name,mail:j.me.mail,dev:j.dev},...known().filter(p=>p.id!==j.me.id)].slice(0,8))}else if(known().some(p=>p.id===j.me.id))lsSet('tok',TOK);
  await start()}
-function logout(msg){if(!TOK&&!msg)return;TOK=null;ADM='';ADM_AT=0;DOC=null;D={deps:[],off:[],ppl:[]};lsSet('tok',null);try{sessionStorage.removeItem(LS+'tok')}catch(e){}$('#dlg').open&&$('#dlg').close();document.body.classList.remove('am','rp');$$('main section').forEach(s=>s.classList.remove('on'));$('#view').innerHTML='';L={v:'pw'};$('#lg').classList.remove('off');loginUI(typeof msg==='string'?msg:'')}
+function logout(msg){if(!TOK&&!msg)return;TOK=null;ADM='';ADM_AT=0;clearTimeout(sT);sW=false;DOC=null;D={deps:[],off:[],ppl:[]};lsSet('tok',null);try{sessionStorage.removeItem(LS+'tok')}catch(e){}$('#dlg').open&&$('#dlg').close();document.body.classList.remove('am','rp');$$('main section').forEach(s=>s.classList.remove('on'));$('#view').innerHTML='';L={v:'pw'};$('#lg').classList.remove('off');loginUI(typeof msg==='string'?msg:'')}
 /* ---------- 小さな画面（ダイアログ） ---------- */
 let DLG=null;
 function dlg(title,html,btns=[],w=560){const d=$('#dlg');DLG=btns;d.style.width=w+'px';d.innerHTML=`<div class="dh"><h2>${title}</h2><button data-dx="1" title="閉じる">×</button></div><div class="db">${html}<p class="er" id="der"></p></div>${btns.length?`<div class="df">${btns.map((b,i)=>`<button data-db="${i}" class="${b.p?'pri':''}">${b.t}</button>`).join('')}</div>`:''}`;if(!d.open)d.showModal();const f=d.querySelector('.db input:not([type=checkbox]):not([type=radio]),.db textarea');if(f)f.focus()}
@@ -242,7 +246,9 @@ const FIXR=ROLES0.map(r=>r.id),HR=['hd','hs','ht'],OR=['mg','ac','dp','sp','gl']
 let DOC=null,D={deps:[],off:[],ppl:[]},ME=null,MY={seen:0,sv:[]},REPS=[],REPN=0,RN={},RC={},ALL=[],AT={},TERREV=0,RR=-1;
 const U={b:0,a:0,night:0,z:'1',bl:'blink',until:'seen',sep:';',auto:1};
 const S={off:new Set(),roles:new Set(['mg']),hd:'no',add:new Map(),ex:new Set(),view:'w2',cur:0,sort:'org',cp:0,rp:0,page:'mail'};
-const fresh=y=>U.until==='seen'?!!y.cr&&y.cr>MY.seen:!!y.c&&(Date.now()-Date.parse(y.c))/864e5<=+U.until;
+const fresh=y=>!!y.cr&&y.cr>MY.seen&&(U.until==='seen'||(!!y.c&&(Date.now()-Date.parse(y.c))/864e5<=+U.until));   /* 「確認した」を押せば、どの設定でも消える */
+/* 点滅は、開いたとき・変更が届いたときの10秒だけ。そのあとは枠だけ残す */
+let bkT=0;const blinkNow=()=>{document.body.dataset.bk=1;clearTimeout(bkT);bkT=setTimeout(()=>{delete document.body.dataset.bk},10000)};
 /* 保存してある形（DOC：番号でつながる）から、画面で使う形（D：並び順の数字でつながる）を作る */
 function toD(){const ix={},ro=DOC.roles||ROLES0;RN={};RC={};ro.forEach(r=>{RN[r.id]=r.n;RC[r.id]=r.c});ALL=ro.filter(r=>r.k==='off').map(r=>r.id);DOC.off.forEach((x,i)=>ix[x.id]=i);
  D={deps:DOC.deps,off:DOC.off.map(x=>({id:x.id,n:x.n,t:x.t,p:x.p!=null&&ix[x.p]!=null?ix[x.p]:null,cs:x.d})),ppl:DOC.ppl.map(p=>({...p,al:p.al||[],posts:(p.posts||[]).map(y=>[y.r,HR.includes(y.r)?y.d:ix[y.o],y.x?1:0,fresh(y)?1:0,y]).filter(x=>x[1]!=null&&RN[x[0]])}))};
@@ -286,7 +292,7 @@ function side(){const l=[...RCV.values()],to=l.filter(x=>x.w==='to'),cc=l.filter
 const fits=()=>(innerWidth-84)/+U.z>=1800,chL=()=>D.ppl.flatMap((p,k)=>p.posts.filter(x=>x[3]&&!x[2]).map(x=>[p,x,k]));
 function mail(){if(!DOC)return;RCV=rec();const same=a=>a.length===S.roles.size&&a.every(r=>S.roles.has(r));
  $('#lv').innerHTML=LV().map(([n,a],i)=>`<button data-lv="${i}" class="${same(a)?'on':''}">${n}</button>`).join('');$('#hd').innerHTML=[['no','入れない'],['to','Toに'],['cc','CCに']].map(([v,n])=>`<button data-hd="${v}" class="${S.hd===v?'on':''}">${n}</button>`).join('');
- const V=S.view==='hq'?'hq':S.view==='w2'&&fits()?'w2':'w1',CH=chL();$('#cb').hidden=!CH.length;$('#cb').innerHTML=`変更 <b>${CH.length}</b>件 ▾`;
+ const V=S.view==='hq'?'hq':S.view==='w2'&&fits()?'w2':'w1',CH=chL();$('#cb').hidden=!CH.length;$('#sn2').hidden=!CH.length||U.bl==='none';$('#cb').innerHTML=`変更 <b>${CH.length}</b>件 ▾`;
  $('#cp').innerHTML=S.cp&&CH.length?`<div class="pop"><div class="top"><b>変わったところ</b><button class="pri" id="sn">確認した（印を消す）</button></div>${CH.map(([p,x])=>`<div>${esc(plc(x))}　${esc(RN[x[0]])}　<b>${esc(nm(p.n))}</b>　<span class="hint">${sl(x[4].c)}</span></div>`).join('')}</div>`:'';
  $('#vw').innerHTML=[['w2','全国を1画面'],['w1','縦に1列'],['hq','本社・営業部門']].map(([v,t])=>`<button data-vw="${v}" class="${V===v?'on':''}">${t}</button>`).join('');
  const cs=D.deps.map((_,i)=>i),hv=cs.length<2?1:Math.ceil(cs.length/2);
@@ -326,10 +332,14 @@ function mine(){const mini=(b,a)=>{const p=pal6(b,a,U.night);return `<i style="b
  <div style="display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin-top:12px;align-items:center"><span class="hint">自分で組み合わせる：濃い色</span><div class="sws">${BS.map((x,i)=>`<button data-us="b|${i}" class="${U.b===i?'on':''}" style="background:linear-gradient(90deg,${x[1]} 50%,${x[2]} 50%)" title="${x[0]}"></button>`).join('')}</div><span class="hint">差し色</span><div class="sws">${AS.map((x,i)=>`<button data-us="a|${i}" class="${U.a===i?'on':''}" style="background:${x[2]}" title="${x[0]}"></button>`).join('')}</div></div></div></div>
  <div class="pg2"><b>明るさ</b><div>${segv('night',[[0,'明るい画面'],[1,'夜の画面']])}</div></div>
  <div class="pg2"><b>文字の大きさ<span>画面全体が同じ割合で変わります</span></b><div>${segv('z',[['0.9','小さい'],['1','標準'],['1.15','大きい'],['1.3','特大']])}${fits()?'':'<div class="hint" style="margin-top:4px">この大きさと画面の幅では横に2列入らないため、組織図は縦1列になります。列の見出しは固定されます。</div>'}</div></div>
- <div class="pg2"><b>変更のあった箇所<span>責任者や営業所が変わった所</span></b><div>${segv('bl',[['blink','点滅する'],['mark','印だけ付ける'],['none','何もしない']])}<div style="margin-top:8px">${segv('until',[['seen','自分が確認するまで'],['7','変更から1週間'],['30','変更から1か月']])}</div></div></div>
+ <div class="pg2"><b>変更のあった箇所<span>組織図の「✓ 確認した」を押すと、いつでも消えます</span></b><div>${segv('bl',[['blink','最初の10秒だけ点滅'],['mark','点滅なし（印だけ）'],['none','何も出さない']])}<div style="margin-top:8px">${segv('until',[['seen','自分が確認するまで'],['7','変更から1週間'],['30','変更から1か月']])}</div></div></div>
  <div class="pg2"><b>宛先のコピー</b><div style="display:flex;gap:8px;flex-wrap:wrap">${segv('auto',[[1,'選ぶたびに自動でコピー'],[0,'ボタンを押したときだけ']])}${segv('sep',[[';','; で区切る'],[',',', で区切る'],['nl','改行で区切る']])}</div></div>
- <div class="pg2"><b>ログイン<span>${esc(nm(ME.name))}さん</span></b><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-my="pw">パスワードを変える</button><button data-my="dev">登録した端末を見る・外す</button></div></div>`}
-let sT;const saveMe=o=>{clearTimeout(sT);sT=setTimeout(()=>api('me',o||{u:U,sv:MY.sv,seen:MY.seen}).catch(e=>toast('設定を保存できませんでした：'+e.message,true)),700);lsSet('u',U)};
+ <div class="pg2"><b>ログイン<span>${esc(nm(ME.name))}さん</span></b><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-my="pw">パスワードを変える</button><button data-my="dev">登録した端末を見る・外す</button></div></div><div class="pg2"><b>版</b><div class="hint">画面 ${VERSION}　／　サーバー（GAS） ${esc(SVER||'－')}</div>${ME.admin&&SVER!==GSVER?`<div class="warn" style="margin-top:4px">サーバー（GAS）が ${GSVER} より古い版です。新しい kanri.gs に貼り替えて、「デプロイを管理」→ 鉛筆 →「新バージョン」で更新してください。</div>`:''}</div>`}
+/* 自分の設定の保存：続けて押しても最後の1回にまとめ、同時に2つは送らない。失敗したら端末に残し、自動でやり直す */
+let sT=0,sB=false,sW=false,sN=0;const meNow=()=>({u:{...U},sv:MY.sv,seen:MY.seen});
+function saveMe(){lsSet('u',U);if(!ME)return;lsSet('me',{id:ME.id,...meNow()});sW=true;sN=0;meLater()}
+function meLater(){clearTimeout(sT);if(sN<8)sT=setTimeout(meSend,[1200,5000,15000,30000][sN]||60000)}
+async function meSend(){if(sB||!sW||!TOK||!ME)return;sB=true;sW=false;const id=ME.id;try{await api('me',meNow(),{wait:0});sN=0;if(!sW)lsSet('me',null)}catch(e){if(!e.login&&ME&&ME.id===id){sW=true;if(++sN===3)toast('設定は、この端末に残してあります。サーバーへの保存は、自動でやり直しています')}}finally{sB=false}if(sW)meLater()}
 async function devUI(sid,name){const j=await run('読み込んでいます…',()=>api('devs',{sid}));if(!j)return;dlg(`登録した端末　${esc(name)}`,j.list.length?`<table class="wrap"><thead><tr><th style="top:0">端末</th><th style="top:0">登録した日</th><th style="top:0">最後に使った日</th><th style="top:0"></th></tr></thead><tbody>${j.list.map(d=>`<tr><td><b>${esc(d.ua)}</b>${d.me?'<div class="hint">いま使っている端末</div>':''}</td><td>${when(d.first)}</td><td>${when(d.last)}</td><td><button class="mini danger" data-dvx="${esc(sid)}|${esc(d.id)}">外す</button></td></tr>`).join('')}</tbody></table><p class="hint">外した端末では、次にログインするとき、もう一度確認コードが必要になります。</p>`:'<p class="hint">登録した端末はありません。</p>',[{t:'閉じる',p:1,f:()=>{}}],640)}
 function pwUI(){dlg('パスワードを変える',`<div class="fg">${['今のパスワード','新しいパスワード','もう一度'].map((l,i)=>`<label for="w${i}">${l}</label><input class="in" id="w${i}" type="password">`).join('')}</div><p class="hint">英字と数字を入れて8文字以上にしてください。ほかの端末では、もう一度ログインが必要になります。</p>`,[{t:'やめる',f:()=>{}},{t:'変える',p:1,f:async()=>{const n=$('#w1').value,e=pwNg(n,$('#w2').value);if(e)throw new Error(e);const s=await api('salt',{id:ME.no}),salt=newSalt(),j=await api('pw',{cur:await pwHash($('#w0').value,s.salt),salt,hash:await pwHash(n,salt)});TOK={token:j.token,exp:j.exp,id:ME.id};if(lsGet('tok'))lsSet('tok',TOK);sessionStorage.setItem(LS+'tok',JSON.stringify(TOK));toast('パスワードを変えました')}}],460)}
 
@@ -526,10 +536,11 @@ const normA=s=>String(s||'').normalize('NFKC').replace(/[\s　]/g,'').replace(/�
 const cleanTown=t=>{t=String(t||'').normalize('NFKC').trim();if(/以下に掲載がない場合|の次に番地がくる場合|一円$/.test(t))return '';return t.replace(/[（(].*$/,'').trim()};
 let PZ=null,PI=null,PM=null,TR=[],TCK=0;
 /* テリトリーを開いたとき、1回だけドライブを確かめる（mail-postal.js を置いた・差し替えたとき、ここで取り込まれる） */
-function terOpen(){terUI();if(TCK)return;TCK=1;$('#tm').textContent='テリトリー表を確かめています…';terLoad(true).then(d=>{if(S.page!=='ter')return;terUI();if(!d)$('#tm').textContent='テリトリー表は、まだありません（管理者が Google ドライブに mail-postal.js を置くか、管理者設定の「控え・記録・設定」から入れます）'}).catch(e=>{TCK=0;$('#tm').textContent='';toast(e.message,true)})}
-async function terLoad(chk){if(PZ&&PZ.v===TERREV&&!chk)return PZ;const c=await idb('get','ter');let gz=null,m=null;
+function terOpen(){terUI();if(TCK)return;TCK=1;$('#tm').textContent=TERREV>0?'テリトリー表を確かめています…':'テリトリー表を取り込んでいます…（最初の1回は1〜2分かかります。ほかの画面を使っていても大丈夫です）';terLoad(true).then(d=>{if(S.page!=='ter')return;terUI();if(!d)$('#tm').textContent='テリトリー表は、まだありません（管理者が Google ドライブに mail-postal.js を置くか、管理者設定の「控え・記録・設定」から入れます）'}).catch(e=>{TCK=0;$('#tm').textContent='';toast(e.message,true)})}
+let TLP=null;const terLoad=chk=>TLP||(TLP=terLoad1(chk).finally(()=>{TLP=null}));   /* 続けて開いても、読み込みは1つだけ */
+async function terLoad1(chk){if(PZ&&PZ.v===TERREV&&!chk)return PZ;const c=await idb('get','ter');let gz=null,m=null;
  if(!chk&&c&&c.v===TERREV&&c.v>0){gz=c.gz;m=c.m}
- if(!gz){const j=await api('terGet',{have:c&&c.v},{ms:180000});if(j.none)return null;if(j.same&&c){if(PZ&&PZ.v===c.v)return PZ;gz=c.gz;m=j.meta;TERREV=c.v}else{gz=j.gz;m=j.meta;TERREV=j.ter;idb('put','ter',{v:j.ter,gz,m})}}
+ if(!gz){let j;for(let n=0;;n++){j=await api('terGet',{have:c&&c.v},{ms:330000});if(!j.busy||j.gz)break;if(n>40)throw new Error('テリトリー表の取り込みに時間がかかっています。しばらくしてから、もう一度開いてください');await new Promise(r=>setTimeout(r,8000))}if(j.none)return null;if(j.same&&c){if(PZ&&PZ.v===c.v)return PZ;gz=c.gz;m=j.meta;TERREV=c.v}else{gz=j.gz;m=j.meta;TERREV=j.ter;idb('put','ter',{v:j.ter,gz,m})}}
  PZ=JSON.parse(await gunzip(gz));PZ.v=TERREV;PM=m;terIx();return PZ}
 function terIx(){const d=PZ,zip=new Map(),by=new Map(),ck={};d.rows.forEach((r,i)=>{const a=zip.get(r[0]);a?a.push(i):zip.set(r[0],[i]);const c=by.get(r[1]);c?c.push(i):by.set(r[1],[i])});
  const add=(ci,pref,n)=>{const k=n.slice(0,2);(ck[k]=ck[k]||[]).push({ci,pref,n})};d.city.forEach(([pi,name],ci)=>{const n=normA(name),pref=d.pref[pi]||'';add(ci,pref,n);const g=n.replace(/^.+?郡/,'');if(g!==n&&g)add(ci,pref,g)});Object.values(ck).forEach(l=>l.sort((a,b)=>b.n.length-a.n.length));PI={zip,by,ck,tw:new Map()}}
@@ -808,11 +819,11 @@ const inA=()=>document.body.classList.contains('am');
 function navUI(){if(!ME)return;const a=inA(),due=DOC?(DOC.rsv||[]).filter(q=>q.dt<=ymd()).length:0,mine=REPS.filter(r=>r.st!=='new'&&r.aa&&r.aa>(lsGet('rs','')||'')).length;$('#nav').innerHTML=(a?NAVA:NAV).map(([k,i,t])=>`<button data-p="${k}" class="${S.page===k?'on':''}"><i>${i}</i>${t}${k==='rpa'&&REPN?`<span class="bdg">${REPN}</span>`:k==='upd'&&due?`<span class="bdg">${due}</span>`:k==='rep'&&mine?`<span class="bdg">${mine}</span>`:''}</button>`).join('')+(a?'<span class="sp"></span><button data-ax="1"><i>↩</i>終わる</button>':'');
  const as=(DOC&&DOC.asof)||{};$('#hr').innerHTML=`${as.list?`責任者 ${sl(as.list.slice(5))}現在`:''}${as.emp?`・社員 ${sl(as.emp.slice(5))}取込`:''}　<b>${esc(nm(ME.name))}</b>さん${a?` <span class="amt">管理者設定中　<span id="aml">あと5分</span></span><button data-ax="1">終わる</button>`:ME.admin?` <button class="ad" id="adb">🔐 管理者設定${REPN+due?`<span class="bdg">${REPN+due}</span>`:''}</button>`:''}<button data-lo="1">ログアウト</button>`}
 function go(p){const A0=NAVA.some(x=>x[0]===p);if(A0&&!ADM)p='mail';if(!A0&&inA())return admEnd();S.page=p;if(p!=='mail'){S.cp=0;S.rp=0;document.body.classList.remove('rp')}$$('main section').forEach(s=>s.classList.toggle('on',s.id===p));navUI();scrollTo(0,0);if(p==='rep'){lsSet('rs',new Date(Date.now()+9*3600e3).toISOString().slice(0,19)+'+09:00')}({mail,off:offs,ter:terOpen,rep:repUI,me:mine,upd:updUI,rpa:()=>{RPL=null;rpaUI()},mem:memUI,org:orgUI,set:()=>{ACCS=null;setUI()},sys:()=>{SYS=null;sysUI()}})[p]()}
-function applyBoot(j){ME=j.me;if(j.my){MY.sv=j.my.sv||[];MY.seen=j.my.seen||0;if(j.my.u)Object.assign(U,Object.fromEntries(Object.entries(j.my.u).filter(([k])=>k in U)))}REPS=j.reps||[];if(j.repN!=null)REPN=j.repN;if(j.ter!=null)TERREV=j.ter}
-async function start(){const m=$('#ler');if(m)m.textContent='';$('#lb').insertAdjacentHTML('beforeend','<p class="hint" id="lwt">組織のデータを読み込んでいます…</p>');try{const j=await api('boot',{});applyBoot(j);DOC=j.doc;look();toD();S.cur=0;$('#lg').classList.add('off');go('mail');renewT()}finally{const w=$('#lwt');if(w)w.remove()}}
+function applyBoot(j){ME=j.me;if(j.ver)SVER=j.ver;const lm=lsGet('me',null),my=lm&&lm.id===ME.id?lm:j.my;if(my){MY.sv=my.sv||[];MY.seen=my.seen||0;if(my.u)Object.assign(U,Object.fromEntries(Object.entries(my.u).filter(([k])=>k in U)))}if(my===lm&&lm&&!sW){sW=true;sN=0;meLater()}REPS=j.reps||[];if(j.repN!=null)REPN=j.repN;if(j.ter!=null)TERREV=j.ter}
+async function start(){const m=$('#ler');if(m)m.textContent='';$('#lb').insertAdjacentHTML('beforeend','<p class="hint" id="lwt">組織のデータを読み込んでいます…</p>');try{const j=await api('boot',{});applyBoot(j);DOC=j.doc;look();toD();S.cur=0;$('#lg').classList.add('off');blinkNow();go('mail');renewT()}finally{const w=$('#lwt');if(w)w.remove()}}
 async function renewT(){try{const j=await api('renew');if(j.token){TOK={token:j.token,exp:j.exp,id:ME.id};if(lsGet('tok'))lsSet('tok',TOK);sessionStorage.setItem(LS+'tok',JSON.stringify(TOK))}}catch(e){}}
 /* 60秒ごとに、ほかの人の変更が無いかだけを確かめる（画面が見えているときだけ） */
-async function poll(){if(!TOK||!DOC||document.hidden)return;try{const j=await api('poll',{rr:RR});RR=j.rr;TERREV=j.ter;if(j.repN!=null&&j.repN!==REPN){REPN=j.repN;navUI()}if(j.rev!==DOC.rev&&!inA()&&!$('#dlg').open){const b=await api('boot',{rev:DOC.rev});if(b.doc){const sel=keepSel();DOC=b.doc;REPS=b.reps;toD();putSel(sel);if(['mail','off'].includes(S.page))go(S.page);else navUI();toast('組織のデータが新しくなりました')}}}catch(e){}}
+async function poll(){if(!TOK||!DOC||document.hidden)return;try{const j=await api('poll',{rr:RR});RR=j.rr;TERREV=j.ter;if(j.repN!=null&&j.repN!==REPN){REPN=j.repN;navUI()}if(j.rev!==DOC.rev&&!inA()&&!$('#dlg').open){const b=await api('boot',{rev:DOC.rev});if(b.doc){const sel=keepSel();DOC=b.doc;REPS=b.reps;toD();putSel(sel);if(['mail','off'].includes(S.page))go(S.page);else navUI();blinkNow();toast('組織のデータが新しくなりました')}}}catch(e){}}
 /* 選んでいる宛先は、番号（id）で覚え直して、データが新しくなっても保つ */
 const keepSel=()=>({off:[...S.off].map(i=>D.off[i].id),add:[...S.add].map(([k,t])=>[D.ppl[k].id,t]),ex:[...S.ex].map(k=>D.ppl[k].id),roles:[...S.roles],hd:S.hd}),putSel=s=>{const o=id=>D.off.findIndex(x=>x.id===id);S.off=new Set(s.off.map(o).filter(i=>i>=0));S.add=new Map(s.add.map(([i,t])=>[pBy(i),t]).filter(x=>x[0]>=0));S.ex=new Set(s.ex.map(pBy).filter(i=>i>=0));S.roles=new Set(s.roles.filter(r=>RN[r]));S.hd=s.hd};
 const tog=l=>{const all=l.length&&l.every(i=>S.off.has(i));l.forEach(i=>all?S.off.delete(i):S.off.add(i))},ids=f=>D.off.map((o,i)=>i).filter(i=>f(D.off[i],i)),sel=()=>{S.dirty=1;mail()},rstS=()=>{S.off.clear();S.add.clear();S.ex.clear();S.hd='no'};
@@ -828,7 +839,7 @@ document.addEventListener('click',e=>{admLast=Date.now();const c=q=>e.target.clo
  if(b=c('[data-pp]')){const k=+b.dataset.pp;if(S.rp)return repNew('p',D.ppl[k].id);if(RCV.has(k)){S.add.delete(k);if(rec().has(k))S.ex.add(k)}else{S.ex.delete(k);if(!rec().has(k))S.add.set(k,b.dataset.tt)}return sel()}
  if(S.rp&&(b=c('[data-o]')))return repNew('o',D.off[+b.dataset.o].id);
  if(b=c('[data-od]')){S.cur=+b.dataset.od;return go('off')}if(b=c('[data-lv]')){S.roles=new Set(LV()[b.dataset.lv][1]);return sel()}if(b=c('[data-hd]')){S.hd=b.dataset.hd;return sel()}
- if(c('#sn')){MY.seen=DOC.rev;saveMe();S.cp=0;toD();return mail()}if(c('#cb')){S.cp=!S.cp;return mail()}if(S.cp&&!c('.pop')){S.cp=0;return mail()}
+ if(c('#sn')||c('#sn2')){MY.seen=DOC.rev;saveMe();S.cp=0;toD();mail();return toast('印を消しました。次に変更があると、また出ます')}if(c('#cb')){S.cp=!S.cp;return mail()}if(S.cp&&!c('.pop')){S.cp=0;return mail()}
  if(b=c('[data-vw]')){S.view=b.dataset.vw;if(S.view==='w2'&&!fits())toast('この文字の大きさと画面の幅では横に2列入らないため、縦1列で出しています');return mail()}
  if(b=c('[data-hr]')){const r=b.dataset.hr;if(HR.includes(r)){if(!S.off.size)D.off.forEach((o,i)=>S.off.add(i));S.hd=S.hd==='no'?'to':'no'}else if(!S.off.size){D.off.forEach((o,i)=>S.off.add(i));S.roles=new Set([r])}else S.roles.has(r)?S.roles.delete(r):S.roles.add(r);return sel()}
  if(b=c('[data-cs]')){tog(ids(o=>o.cs===+b.dataset.cs));return sel()}if(b=c('[data-o]')){tog([+b.dataset.o]);return sel()}if(c('[data-qk]')){rstS();return mail()}if(b=c('[data-ex]')){const k=+b.dataset.ex;S.add.delete(k);if(rec().has(k))S.ex.add(k);return sel()}if(b=c('[data-cpy]'))return copyTo(b.dataset.cpy);
@@ -838,7 +849,7 @@ document.addEventListener('click',e=>{admLast=Date.now();const c=q=>e.target.clo
  /* 人数・連絡先 */
  if(b=c('[data-so]')){S.sort=b.dataset.so;return offs()}if(b=c('[data-mo]')){S.off.add(+b.dataset.mo);S.dirty=1;return go('mail')}if(b=c('[data-ros]'))return roster(+b.dataset.ros);if(b=c('[data-pc2]'))return card(+b.dataset.pc2);if(b=c('[data-cx]')){const v=b.dataset.cx;return copyText(v).then(ok=>toast(ok?'コピーしました：'+v:'コピーできませんでした',!ok))}
  /* 表示の設定 */
- if(b=c('[data-pr]')){[U.b,U.a]=b.dataset.pr.split('|').map(Number);look();saveMe();return mine()}if(b=c('[data-us]')){const[k,v]=b.dataset.us.split('|');U[k]=['b','a','night','auto'].includes(k)?+v:v;look();if(k==='until')toD();saveMe();return mine()}
+ if(b=c('[data-pr]')){[U.b,U.a]=b.dataset.pr.split('|').map(Number);look();saveMe();return mine()}if(b=c('[data-us]')){const[k,v]=b.dataset.us.split('|');U[k]=['b','a','night','auto'].includes(k)?+v:v;look();if(k==='until')toD();if(k==='bl')blinkNow();saveMe();return mine()}
  if(b=c('[data-my]'))return b.dataset.my==='pw'?pwUI():devUI(ME.id,nm(ME.name));if(b=c('[data-dvx]')){const[s,i]=b.dataset.dvx.split('|');return run('外しています…',async()=>{await api('devDel',{sid:s,id:i},{adm:s!==ME.id});ACCS=null;dlgX();toast('端末の登録を外しました');if(S.page==='set')setUI()})}
  /* テリトリー */
  if(c('#go'))return terGo();if(c('#clr')){$('#ta').value='';TR=[];return terUI()}if(c('#tfb'))return $('#tf').click();if(b=c('[data-tx]'))return terOut(b.dataset.tx);if(c('#tomail')){rstS();TR.forEach(r=>r.st!=='ng'&&tOffs(PZ.off[r.o]).forEach(i=>S.off.add(i)));S.dirty=1;go('mail');return toast('振り分けた担当の営業所を、宛先に入れました')}
