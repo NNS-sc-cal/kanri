@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1600"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>主管用管理ツール</title>
-<!-- KANRI_VERSION='1.1.0' --><script src="config.js"></script>
+<!-- KANRI_VERSION='1.1.1' --><script src="config.js"></script>
 <style>
 
 :root{--brand:#1E4F8F;--bg:#F5F6F8;--panel:#fff;--line:#DFE3E8;--line2:#DFE3E8;--tx:#1F2937;--sub:#6B7280;--to:#1E4F8F;--cc:#1E4F8F;--ok:#2E7D32;--ng:#C62828;--sh:0 1px 2px #1c2d4a14;--sh2:0 4px 16px #1c2d4a33;
@@ -171,7 +171,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </script>
 <script>
 'use strict';
-const VERSION='1.1.0',LS='nnskanri_',API=String(window.KANRI_API||'').trim();
+const VERSION='1.1.1',LS='nnskanri_',API=String(window.KANRI_API||'').trim();
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(LS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(LS+k):localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
 const clone=o=>JSON.parse(JSON.stringify(o)),ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,sl=s=>String(s||'').replace(/-/g,'/'),when=s=>s?sl(String(s).slice(0,10))+' '+String(s).slice(11,16):'';
@@ -345,10 +345,30 @@ const nlOffKeys = s => { const k = nlOffKey(s), m = k.match(/^(.*?)\((.*)\)$/); 
 const nlDisp = s => String(s ?? '').normalize('NFKC').replace(/[＊*]/g, '').trim().replace(/[\s\u3000]+/g, ' ');
 const nlKanNum = s => String(s || '').replace(/第([一二三四五六七八九])/g, (_, c) => '第' + ('一二三四五六七八九'.indexOf(c) + 1));
 
-function nlIsSheet(ws){
-  let a = false, b = false;
-  for(const k in ws){ if(k[0] === '!') continue; const v = nlNorm(ws[k].v); if(v === 'Sub/SC') a = true; if(/SC責任者/.test(v)) b = true; if(a && b) return true; }
-  return false;
+// 一覧の表が、何列ずれて置かれているか（0＝いつもの位置）。一覧の表でなければ null
+function nlShift(ws){
+  const hit = {sub:[], sc:0, dep:[]};
+  for(const k in ws){ if(k[0] === '!') continue; const v = nlNorm(ws[k].v); if(!v) continue;
+    if(/^sub\/?sc$/i.test(v)) hit.sub.push(XLSX.utils.decode_cell(k).c); else if(/^SC責任者/.test(v)) hit.sc++; else if(/^第[一二三四五六七八九\d]+カスタマーサービス部$/.test(v)) hit.dep.push(XLSX.utils.decode_cell(k).c); }
+  if(hit.sub.length && hit.sc) return Math.min(...hit.sub) - 4;
+  if(hit.dep.length >= 2 && hit.dep.every(c => c === hit.dep[0])) return hit.dep[0] - 1;
+  return null;
+}
+const nlIsSheet = ws => nlShift(ws) !== null;
+// 列のずれを直した表を返す
+function nlFit(ws){
+  const d = nlShift(ws); if(!d) return ws; const out = {};
+  for(const k in ws){ if(k[0] === '!') continue; const c = XLSX.utils.decode_cell(k); if(c.c - d >= 0) out[XLSX.utils.encode_cell({r:c.r, c:c.c - d})] = ws[k]; }
+  return out;
+}
+// Excel から貼り付けた表（タブ区切り）を、シートと同じ形にする
+function nlPaste(t){
+  const ws = {}; let r = 0, c = 0, v = '', q = false; const put = () => { if(v.trim()) ws[XLSX.utils.encode_cell({r, c})] = {t:'s', v}; v = ''; };
+  t = String(t).replace(/\r\n?/g, '\n');
+  for(let i = 0; i < t.length; i++){ const ch = t[i];
+    if(q){ if(ch === '"'){ if(t[i + 1] === '"'){ v += '"'; i++; } else q = false; } else v += ch; }
+    else if(ch === '"' && !v) q = true; else if(ch === '\t'){ put(); c++; } else if(ch === '\n'){ put(); r++; c = 0; } else v += ch; }
+  put(); return ws;
 }
 // 罫線（破線）で区切られた「地区のかたまり」の境目の行を調べる
 async function nlBreaks(buf, sheetName){
@@ -687,8 +707,9 @@ const changed=(why,f)=>{const N=clone(DOC),B=clone(DOC);const r=f(N);if(r===fals
 let TB='list',mo=0,ed=null,Q=[],HIS=null,RO=null,pal=null;
 const TBS=[['list','一覧からまとめて変更','責任者一覧と社員情報を取り込む'],['man','画面で1件ずつ変更','年度途中の交代・兼務・空席。発令日も指定できる'],['role','役職の管理・編集','名前・並び順・色・一覧での書き方'],['his','変更の履歴と予約','いつ、だれからだれに変わったか']];
 function updUI(){const due=(DOC.rsv||[]).filter(q=>q.dt<=ymd()).length;$('#tb').innerHTML=TBS.map(([k,n,d])=>`<button data-tb="${k}" class="${TB===k?'on':''}">${n}${k==='his'&&due?`<span class="bdg">${due}</span>`:''}<small>${d}</small></button>`).join('');({list:impUI,man:manUI,role:rolUI,his:hisUI})[TB]()}
+let ILE=null;
 const CT={ck:['要確認','#C62828'],gp:['社員情報とのちがい','#8A6100'],rs:['責任者の変更','#1E4F8F'],of:['組織の変更','#1E4F8F'],mv:['異動','#1E4F8F'],nw:['入社・追加','#2E7D32'],go:['退職・削除','#8A6100'],ct:['連絡先など','#6B7280']};
-function impUI(){const asof=DOC.asof||{},E=IE&&IE.rows,ret=E?E.filter(e=>/^退/.test(e.st)).length:0;let h=`<div class="step2"><div class="card"><h3>① 責任者一覧（NNS-LIST）</h3><p class="hint"><b>この一覧を正とします。</b>部・営業所の編成、部長〜GL、本社の肩書きは、すべて一覧のとおりに入ります。<br>前回：${asof.list?sl(asof.list)+' 現在':'まだ'}</p>${IL?`<p class="okc">✓ ${esc(IL.fn)}　${IL.asof?IL.asof+' 現在　':''}営業所 ${IL.offices.length}・責任者 ${IL.entries.length}件</p>`:''}<button data-im="l">${IL?'選び直す':'Excel を選ぶ'}</button><input type="file" id="ifl" accept=".xlsx,.xlsm,.xls" hidden></div>
+function impUI(){const asof=DOC.asof||{},E=IE&&IE.rows,ret=E?E.filter(e=>/^退/.test(e.st)).length:0;let h=`<div class="step2"><div class="card"><h3>① 責任者一覧（NNS-LIST）</h3><p class="hint"><b>この一覧を正とします。</b>部・営業所の編成、部長〜GL、本社の肩書きは、すべて一覧のとおりに入ります。<br>前回：${asof.list?sl(asof.list)+' 現在':'まだ'}</p>${IL?`<p class="okc">✓ ${esc(IL.fn)}　${IL.asof?IL.asof+' 現在　':''}部 ${IL.depts.length}・営業所 ${IL.offices.length}・責任者 ${IL.entries.length}件・本社 ${IL.hq.length}件</p>`:''}${ILE?`<div class="warn"><b>読めませんでした：${esc(ILE.fn)}</b><br>${esc(ILE.m)}<br>別のファイルなら選び直してください。合っているなら、Excel で一覧を開き、左上の角（A の左・1 の上）を押して全体を選び、コピーして、下の欄に貼り付けてください。</div>`:''}<textarea id="ilt" placeholder="Excel で一覧の全体を選んでコピーし、ここに貼り付けても取り込めます"></textarea><div style="display:flex;gap:8px;margin-top:4px"><button data-im="lp">貼り付けた内容を読む</button><button data-im="l">Excel ファイルから選ぶ</button></div><input type="file" id="ifl" accept=".xlsx,.xlsm,.xls,.xlsb,.txt,.tsv" hidden></div>
  <div class="card"><h3>② 社員情報</h3><p class="hint">番号・連絡先と、一覧に載っていない人（CE・ADM・Part）の所属を補うために使います。更新もれがある前提で、一覧と違うところは一覧に合わせます。<br>前回：${asof.emp?sl(asof.emp)+' 取り込み':'まだ'}</p>${E?`<p class="okc">✓ ${E.length}名を読み取りました${ret?`（うち退職 ${ret}名）`:''}　<button class="mini" data-im="ex">消してやり直す</button></p>`:''}<textarea id="iet" placeholder="社員一覧の画面をそのまま貼り付け（100件ずつ、何回でも足せます）"></textarea><div style="display:flex;gap:8px;margin-top:4px"><button data-im="p">貼り付けた内容を${E?'足す':'読む'}</button><button data-im="e">ファイルから（Excel・CSV・テキスト、複数可）</button></div><input type="file" id="ife" accept=".xlsx,.xlsm,.xls,.csv,.txt" multiple hidden></div></div>`;
  if(!IL&&!E){$('#tbx').innerHTML=h+'<div class="card hint" style="padding:24px;text-align:center">①と②は、片方だけでも取り込めます。両方入れると、食い違いを見つけて確認できます。<br>反映する前に、何がどう変わるかを一覧で出します。</div>';return}
  PL=mkPlan(IL,IE,DOC,DEC);const B=DOC,R=diff(B,PL.N),V=verify(PL,IL,IE),left=PL.asks.filter(a=>!a.done).length,first=!B.off.length,CN={ck:PL.asks.length,gp:PL.gap.length,...Object.fromEntries(Object.entries(R).map(([k,v])=>[k,v.length]))};if(!CN[PLT])PLT=CN.ck?'ck':CN.gp?'gp':'rs';PL.R=R;
@@ -697,7 +718,10 @@ function impUI(){const asof=DOC.asof||{},E=IE&&IE.rows,ret=E?E.filter(e=>/^退/.
 function askT(){const L=PL.asks.map((a,i)=>[a,i]).sort((x,y)=>x[0].done-y[0].done||x[1]-y[1]);if(!L.length)return '<div class="hint" style="padding:24px;text-align:center">確認が必要なものはありません</div>';return `<table class="wrap"><colgroup><col style="width:11%"><col style="width:12%"><col style="width:15%"><col style="width:17%"><col style="width:37%"><col style="width:8%"></colgroup><thead><tr><th>対象</th><th>今のツール</th><th>責任者一覧</th><th>社員情報</th><th>どうしますか</th><th></th></tr></thead><tbody>${L.map(([a])=>`<tr><td><b>${esc(nm(a.n))}</b>${a.no?`<div class="hint">${esc(a.no)}</div>`:''}</td><td>${esc(a.now)}</td><td>${esc(a.lst)}</td><td>${esc(a.emp)}</td><td><div class="hint">${esc(a.why)}</div><select class="in" data-as="${esc(a.id)}" style="margin-top:4px;padding:4px 8px">${a.opts.map((o,i)=>`<option value="${i}" ${i===a.sel?'selected':''}>${esc(o)}${i===a.def?'　← おすすめ':''}</option>`).join('')}</select></td><td><button data-ad="${esc(a.id)}" class="${a.done?'':'pri'}">${a.done?'✓ 済':'決定'}</button></td></tr>`).join('')}</tbody></table>`}
 const gapT=()=>`<div class="tbar" style="padding:8px 12px"><span class="hint">社員情報が古いとみられる所です。<b>どれも、もう一覧に合わせてあります。</b>押して決めるものはありません。社員情報を直してもらうときに、この表をお使いください。</span><span style="flex:1"></span><button data-im="gc">この表をコピー</button></div><table class="wrap"><colgroup><col style="width:15%"><col style="width:14%"><col style="width:26%"><col style="width:20%"><col style="width:25%"></colgroup><thead><tr><th>氏名</th><th>ちがう所</th><th>責任者一覧（正）</th><th>社員情報</th><th>ツールでの扱い</th></tr></thead><tbody>${PL.gap.map(g=>`<tr><td><b>${esc(nm(g.n))}</b> <span class="hint">${esc(g.no||'')}</span></td><td>${esc(g.t)}</td><td><b>${esc(g.l)}</b></td><td>${esc(g.e)}</td><td>${esc(g.h)}</td></tr>`).join('')}</tbody></table>`;
 const difT=(k,l)=>l.length?`<table class="wrap"><colgroup><col style="width:22%"><col style="width:16%"><col style="width:31%"><col style="width:31%"></colgroup><thead><tr><th>営業所・部</th><th>役職・内容</th><th>変わる前</th><th>変わった後</th></tr></thead><tbody>${l.slice(0,600).map(x=>`<tr><td><b>${esc(x.p)}</b></td><td>${esc(['rs','mv','nw'].includes(k)?RNm(x.r):x.r)}</td><td>${esc(k==='rs'?nm(x.a)||'空席':x.a||'－')}</td><td><b>${esc(k==='rs'?nm(x.b)||'空席':x.b||'－')}</b></td></tr>`).join('')}</tbody></table>${l.length>600?`<div class="hint" style="padding:8px">ほか ${l.length-600}件</div>`:''}`:'<div class="hint" style="padding:24px;text-align:center">ありません</div>';
-async function impL(f){await run('責任者一覧を読んでいます…',async()=>{const r=await fileRows(f,wb=>wb.SheetNames.find(n=>nlIsSheet(wb.Sheets[n]))||wb.SheetNames[0]);if(!r.wb||!nlIsSheet(r.wb.Sheets[r.sheet]))throw new Error('責任者一覧（NNS-LIST）の形ではないようです');IL=nlParse(r.wb.Sheets[r.sheet],await nlBreaks(r.buf,r.sheet));IL.fn=f.name;if(!IL.offices.length||!IL.entries.length){IL=null;throw new Error('営業所か責任者を読み取れませんでした')}DEC={};PLT='ck'});updUI()}
+function nlTake(ws,br,fn){const L=nlParse(nlFit(ws),br);if(!L.offices.length||!L.entries.length||!L.depts.length)throw new Error('見出しはありますが、部・営業所・責任者を読み取れませんでした');L.fn=fn;IL=L;ILE=null;DEC={};PLT='ck'}
+async function impL(f){ILE=null;await run('責任者一覧を読んでいます…',async()=>{let r;try{r=await fileRows(f,wb=>wb.SheetNames.find(n=>nlIsSheet(wb.Sheets[n]))||wb.SheetNames[0]);if(!r.wb){await xlsx();const ws=nlPaste(r.text);if(!nlIsSheet(ws))throw new Error('責任者一覧の見出し（Sub/SC・ＳＣ責任者）か、「第○カスタマーサービス部」が見つかりません');nlTake(ws,null,f.name);return}
+  if(!nlIsSheet(r.wb.Sheets[r.sheet])){const w=r.wb.SheetNames.map(n=>`「${n}」${Object.keys(r.wb.Sheets[n]).some(k=>k[0]!=='!')?'':'（文字の入ったマスがありません）'}`);throw new Error(`責任者一覧の見出し（Sub/SC・ＳＣ責任者）が、どのシートにもありません。シート：${w.join('、')}`)}nlTake(r.wb.Sheets[r.sheet],await nlBreaks(r.buf,r.sheet),f.name)}catch(e){ILE={fn:f.name,m:e.message}}});updUI();if(ILE)toast('一覧を読めませんでした。①に理由を出しています',true)}
+async function impLP(){const t=$('#ilt').value;if(!t.trim())return toast('一覧の表を貼り付けてください',true);ILE=null;await run('責任者一覧を読んでいます…',async()=>{await xlsx();try{const ws=nlPaste(t);if(!nlIsSheet(ws))throw new Error(/\t/.test(t)?'見出し（Sub/SC・ＳＣ責任者）か、「第○カスタマーサービス部」が見つかりません。表の全部を選んでからコピーしてください':'表の形になっていません。Excel で開いた一覧から、マスを選んでコピーしてください');nlTake(ws,null,'貼り付け')}catch(e){ILE={fn:'貼り付けた内容',m:e.message}}});updUI();if(ILE)toast('一覧を読めませんでした。①に理由を出しています',true)}
 async function impE(fs){await run('社員情報を読んでいます…',async()=>{let n=0;for(const f of fs){const r=await fileRows(f,wb=>wb.SheetNames.find(s=>{const x=XLSX.utils.sheet_to_json(wb.Sheets[s],{header:1,raw:false,defval:'',blankrows:false});return empTable(x)})||wb.SheetNames[0]);let l=empTable(r.rows);if((!l||!l.length)&&r.text)l=empLines(r.text);if(!l||!l.length)throw new Error(`${f.name}：社員番号と氏名を読み取れませんでした`);empAdd(l);n+=l.length}DEC={};PLT='ck';toast(`${n}名を読み取りました`)});updUI()}
 function impP(){const t=$('#iet').value;if(!t.trim())return toast('社員一覧を貼り付けてください',true);let l=/\t/.test(t.split('\n').slice(0,6).join('').replace(/\t\s*\n/g,''))?empTable(parseCSV(t)):null;if(!l||!l.length)l=empLines(t);if(!l.length)return toast('社員番号と氏名を読み取れませんでした',true);const b=IE?IE.rows.length:0;empAdd(l);DEC={};PLT='ck';toast(`${l.length}名を読み取りました${b?`（あわせて ${IE.rows.length}名）`:''}`);updUI()}
 async function impGo(){const P=PL,R=P.R,c=k=>R[k].length,first=!DOC.off.length;if(!await sure('組織と社員を入れ替えます',`<dl class="kv" style="grid-template-columns:140px 1fr">${Object.keys(R).map(k=>`<dt>${CT[k][0]}</dt><dd><b>${c(k)}</b>件</dd>`).join('')}</dl><p class="hint">全員の画面に反映されます。今の内容は「前の版」に残るので、あとで戻せます。</p>`,'反映する'))return;
@@ -822,7 +846,7 @@ document.addEventListener('click',e=>{admLast=Date.now();const c=q=>e.target.clo
  if(b=c('[data-q]')){const i=b.dataset.q.indexOf('|'),k=b.dataset.q.slice(0,i),v=b.dataset.q.slice(i+1);$('#sug').hidden=true;$('#q').value='';if(k==='o'){S.cur=+v;go('off')}if(k==='z'){go('ter');$('#ta').value=v;terGo()}if(k==='p')card(+v);return}if(!c('.srch'))$('#sug').hidden=true;
  if(!ADM)return;
  /* ここから管理者設定 */
- if(b=c('[data-tb]')){TB=b.dataset.tb;ed=null;pal=null;return updUI()}if(b=c('[data-im]')){const k=b.dataset.im;if(k==='l')return $('#ifl').click();if(k==='e')return $('#ife').click();if(k==='p')return impP();if(k==='gc')return copyText([['社員番号','氏名','ちがう所','責任者一覧（正）','社員情報','ツールでの扱い'],...PL.gap.map(g=>[g.no||'',nm(g.n),g.t,g.l,g.e,g.h])].map(r=>r.join('\t')).join('\n')).then(ok=>toast(ok?`${PL.gap.length}件をコピーしました`:'コピーできませんでした',!ok));if(k==='ex'){IE=null;DEC={};return updUI()}if(k==='all'){PL.asks.forEach(a=>{if(!a.done)DEC[a.id]=a.sel});return updUI()}if(k==='go')return impGo()}
+ if(b=c('[data-tb]')){TB=b.dataset.tb;ed=null;pal=null;return updUI()}if(b=c('[data-im]')){const k=b.dataset.im;if(k==='l')return $('#ifl').click();if(k==='e')return $('#ife').click();if(k==='p')return impP();if(k==='lp')return impLP();if(k==='gc')return copyText([['社員番号','氏名','ちがう所','責任者一覧（正）','社員情報','ツールでの扱い'],...PL.gap.map(g=>[g.no||'',nm(g.n),g.t,g.l,g.e,g.h])].map(r=>r.join('\t')).join('\n')).then(ok=>toast(ok?`${PL.gap.length}件をコピーしました`:'コピーできませんでした',!ok));if(k==='ex'){IE=null;DEC={};return updUI()}if(k==='all'){PL.asks.forEach(a=>{if(!a.done)DEC[a.id]=a.sel});return updUI()}if(k==='go')return impGo()}
  if(b=c('[data-pt]')){PLT=b.dataset.pt;return updUI()}if(b=c('[data-ad]')){const id=b.dataset.ad,s=$$('[data-as]').find(x=>x.dataset.as===id);if(DEC[id]!=null&&+s.value===DEC[id])delete DEC[id];else DEC[id]=+s.value;return updUI()}
  if(b=c('[data-ed]')){const[r,k]=b.dataset.ed.split('|');ed={r,k:k===''?null:+k};manUI();return $('#fN').focus()}if(c('[data-ec]')){ed=null;return manUI()}if(b=c('[data-qa]'))return addQ(b.dataset.qa);if(b=c('[data-qd]')){Q.splice(+b.dataset.qd,1);return manUI()}if(c('#qgo'))return applyQ();if(b=c('[data-cg]')){mo=+b.dataset.cg;TB='man';ed=null;return go('upd')}if(b=c('[data-rv]')){const[k,i]=b.dataset.rv.split('|');return rsvDo(i,k==='1')}
  if(c('[data-hc]'))return save2(`変更の履歴_${ymd()}.csv`,csv([['発令日','営業所・部','役職・内容','変わる前','変わった後','もと','変えた人','変えた日時'],...HIS.map(h=>[h.d,h.p,h.r,h.a,h.b,h.s,h.by,h.at])]),'text/csv');
